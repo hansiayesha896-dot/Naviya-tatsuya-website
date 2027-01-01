@@ -364,6 +364,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #2a0000;color:var(--m
       </div>
       <div class="creator-links">
         <a href="https://chat.whatsapp.com/E82VTJ0oRZx9trUly8jQvW" target="_blank">💬 WhatsApp Group</a>
+        <a href="https://youtube.com/@redpandagaming4256?si=LIsCUwMwDCK1EqYH" target="_blank" class="out">▶ YouTube</a>
       </div>
     </div>
 
@@ -461,7 +462,25 @@ footer{text-align:center;padding:30px;border-top:1px solid #2a0000;color:var(--m
 })();
 </script>
 
-<footer>© 2027 <span style="color:var(--red)">Creators for you (ETS 2 Mods)</span>. All rights reserved.</footer>
+<footer>
+  <div style="margin-bottom:10px;display:inline-flex;align-items:center;gap:8px;padding:6px 16px;background:#140404;border:1px solid #3a0000;border-radius:20px;font-family:'Orbitron',sans-serif;font-size:.78rem;letter-spacing:1.5px;color:#ccc">
+    👁️ VISITORS: <span id="visitCount" style="color:var(--red);font-weight:800">...</span>
+  </div>
+  <div>© 2027 <span style="color:var(--red)">Creators for you (ETS 2 Mods)</span>. All rights reserved.</div>
+</footer>
+<script>
+(function(){
+  var el=document.getElementById('visitCount');
+  fetch('https://api.counterapi.dev/v1/creators-for-you-ets2/visits/up')
+    .then(function(r){ return r.json(); })
+    .then(function(d){ if(d && d.count) el.textContent = d.count.toLocaleString(); else throw 0; })
+    .catch(function(){
+      var n = (parseInt(localStorage.getItem('cfy_visits')||'0',10) + 1);
+      localStorage.setItem('cfy_visits', n);
+      el.textContent = n.toLocaleString();
+    });
+})();
+</script>
 
 <!-- ===== NAVIYA AI CHATBOT ===== -->
 <style>
