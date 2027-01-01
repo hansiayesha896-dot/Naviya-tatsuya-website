@@ -165,7 +165,8 @@ function render(cat) {
   MODS.filter(m => cat === 'all' || m.cat === cat).forEach(m => {
     const card = document.createElement('div');
     card.className = 'mod-card';
-    const dlBtn = m.link ? `<a href="${m.link}" target="_blank" onclick="event.stopPropagation()" style="display:inline-block;margin-top:12px;padding:7px 16px;background:var(--red);color:#fff;font-family:'Orbitron',sans-serif;font-size:.72rem;letter-spacing:1.5px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)">⬇ DOWNLOAD MOD</a>` : '';
+    const waUrl = `https://wa.me/60164337809?text=${encodeURIComponent("Hi Naviya! I want to download the mod: " + m.title)}`;
+    const dlBtn = `<a href="${waUrl}" target="_blank" onclick="event.stopPropagation()" style="display:inline-block;margin-top:12px;padding:7px 16px;background:var(--red);color:#fff;font-family:'Orbitron',sans-serif;font-size:.72rem;letter-spacing:1.5px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)">⬇ DOWNLOAD MOD</a>`;
     card.innerHTML = `
       <div class="mod-img">
         <span class="mod-badge">${m.cat.toUpperCase()}</span>
