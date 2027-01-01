@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hansiayesha896-dot.github.io/Naviya-tatsuya-website/sitemap.xml
