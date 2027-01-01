@@ -50,6 +50,19 @@ section{background:rgba(8,8,10,.58)}
 .fill{height:100%;background:linear-gradient(90deg,#8b0000,var(--red));box-shadow:0 0 12px var(--red)}
 .brand{text-align:center;padding:45px 25px;border:1px solid #2a0000;border-left:1px solid #2a0000;border-top:4px solid var(--red)}
 .brand h3{font-size:1.5rem;color:var(--red);margin-bottom:10px}
+.creator{background:var(--card);border:1px solid #2a0000;border-top:4px solid var(--red);padding:32px;display:flex;flex-direction:column;gap:10px;transition:.3s}
+.creator:hover{transform:translateY(-6px);box-shadow:0 12px 35px rgba(255,26,26,.28);border-color:var(--red)}
+.creator-top{display:flex;align-items:center;gap:16px}
+.creator-av{width:64px;height:64px;border-radius:50%;border:2px solid var(--red);background:#1f0505 center/cover no-repeat;display:grid;place-items:center;font-family:'Orbitron',sans-serif;font-weight:900;font-size:1.4rem;color:#fff;box-shadow:0 0 18px rgba(255,26,26,.4);flex-shrink:0}
+.creator-role{color:var(--red);font-family:'Orbitron',sans-serif;font-size:.72rem;letter-spacing:2px}
+.creator h3{font-size:1.3rem;color:#fff}
+.creator p{color:var(--muted);font-size:1rem}
+.creator-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.creator-tags span{background:#1c0505;border:1px solid #4a0000;color:#ddd;padding:3px 10px;font-size:.8rem;border-radius:4px}
+.creator-links{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.creator-links a{padding:7px 16px;background:var(--red);color:#fff;font-family:'Orbitron',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:1.2px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);transition:.2s}
+.creator-links a:hover{box-shadow:0 0 18px var(--red)}
+.creator-links a.out{background:transparent;border:1px solid var(--red)}
 .vision{text-align:center;background:linear-gradient(rgba(10,10,10,.85),rgba(10,10,10,.85)),radial-gradient(circle,var(--red),transparent 70%)}
 .vision p{max-width:750px;margin:0 auto 25px;color:#c9c9c9;font-size:1.25rem}
 .quote{font-family:'Orbitron';font-size:clamp(1.2rem,3vw,2rem);color:#fff}
@@ -198,7 +211,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #2a0000;color:var(--m
 </script>
 <nav>
   <div class="logo">NAVIYA &amp; TATSUYA <span>CREATIONS</span></div>
-  <ul><li><a href="#about">About</a></li><li><a href="#services">What I Do</a></li><li><a href="#skills">Skills</a></li><li><a href="#brands">Brands</a></li><li><a href="mods.html" style="color:var(--red)">My Mods</a></li><li><a href="videos.html" style="color:var(--red)">Videos</a></li><li><a href="#contact">Contact</a></li></ul>
+  <ul><li><a href="#about">About</a></li><li><a href="#creators">Creators</a></li><li><a href="#services">What I Do</a></li><li><a href="#skills">Skills</a></li><li><a href="mods.html" style="color:var(--red)">My Mods</a></li><li><a href="videos.html" style="color:var(--red)">Videos</a></li><li><a href="#contact">Contact</a></li></ul>
 </nav>
 
 <header class="oh" id="home">
@@ -296,6 +309,78 @@ footer{text-align:center;padding:30px;border-top:1px solid #2a0000;color:var(--m
   <p>Hi! I'm a passionate <strong>Digital Creator, Gaming Enthusiast, and ETS2 Mod Developer</strong> with a strong interest in technology, 3D modeling, gaming, and digital innovation.</p>
   <p>I specialize in creating custom modifications for <strong>Euro Truck Simulator 2 (ETS2)</strong>, including realistic vehicle lighting systems, custom parts, vehicle modifications, and complete mod packs. I also work with Blender and other creative tools to bring unique ideas to life.</p>
   <p>Through my work, I aim to deliver high-quality creations, realistic details, and the best possible experience for the gaming community.</p>
+</section>
+
+<section id="creators" class="dark2">
+  <h2 class="title">Our <span>Creators</span></h2><div class="bar"></div>
+  <div class="grid">
+    <div class="creator">
+      <div class="creator-top">
+        <div class="creator-av" style="background-image:url('photo.jpg')"></div>
+        <div>
+          <div class="creator-role">FOUNDER &middot; LEAD CREATOR</div>
+          <h3>NAVIYA</h3>
+        </div>
+      </div>
+      <p>Digital Creator, Designer, ETS2 Mod Developer, App/APK &amp; UI Designer, and YouTube Content Creator.</p>
+      <div class="creator-tags">
+        <span>ETS2 Mods</span><span>Blender 3D</span><span>Photoshop</span><span>UI / APK Design</span><span>AI Tools</span>
+      </div>
+      <div class="creator-links">
+        <a href="https://wa.me/60164337809" target="_blank">💬 WhatsApp</a>
+        <a href="https://youtube.com/@gamingwithnaviya_000?si=dI-78d5SnQJCZydX" target="_blank" class="out">▶ YouTube</a>
+        <a href="https://web.facebook.com/profile.php?id=100093408259926" target="_blank" class="out">📘 Facebook</a>
+      </div>
+    </div>
+
+    <div class="creator">
+      <div class="creator-top">
+        <div class="creator-av" style="background-image:url('tatsuya_logo.jpg')"></div>
+        <div>
+          <div class="creator-role">CO-CREATOR &middot; 3D &amp; MOD DEV</div>
+          <h3>TATSUYA</h3>
+        </div>
+      </div>
+      <p>3D Modeling Specialist &amp; ETS2 Mod Developer delivering high-detail custom parts and modifications. Active every day.</p>
+      <div class="creator-tags">
+        <span>3D Modeling</span><span>ETS2 Mods</span><span>Custom Parts</span><span>Open Every Day</span>
+      </div>
+      <div class="creator-links">
+        <a href="https://wa.me/94766226963" target="_blank">💬 WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="creator">
+      <div class="creator-top">
+        <div class="creator-av" style="background-image:url('nolimit_logo.jpg')"></div>
+        <div>
+          <div class="creator-role">PARTNER CREATOR &middot; MOD DEV</div>
+          <h3>NOLIMIT MODS</h3>
+        </div>
+      </div>
+      <p>Custom ETS2 Mod Developer &amp; Creative Partner crafting unique vehicle modifications and community releases.</p>
+      <div class="creator-tags">
+        <span>ETS2 Mods</span><span>Custom Builds</span><span style="border-color:#00dc5a;color:#00ff6a">● Available Every Day</span>
+      </div>
+      <div class="creator-links">
+        <a href="https://chat.whatsapp.com/E82VTJ0oRZx9trUly8jQvW" target="_blank">💬 WhatsApp Group</a>
+      </div>
+    </div>
+
+    <div class="creator">
+      <div class="creator-top">
+        <div class="creator-av">WC</div>
+        <div>
+          <div class="creator-role">PARTNER CREATOR &middot; DESIGN &amp; MODS</div>
+          <h3>WARUNA CREATION</h3>
+        </div>
+      </div>
+      <p>Digital Creator &amp; Mod Designer bringing creative concepts, custom designs, and quality ETS2 creations to life.</p>
+      <div class="creator-tags">
+        <span>Creative Design</span><span>ETS2 Mods</span><span style="border-color:var(--red);color:#ff6a6a">● Currently Not Available</span>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section id="services" class="dark2">
