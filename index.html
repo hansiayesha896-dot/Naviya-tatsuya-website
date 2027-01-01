@@ -72,6 +72,21 @@ section{background:rgba(8,8,10,.58)}
 .card,.brand,.hours-box{transform-style:preserve-3d;will-change:transform}
 .skill .fill{transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
 .s3d.in .skill .fill{transform:scaleX(1)}
+/* ===== MUSIC & EQUALIZER SECTION ===== */
+.music-sec{padding:90px 6%;background:rgba(12,6,8,.72);border-top:1px solid #2a0000;border-bottom:1px solid #2a0000}
+.music-wrap{max-width:860px}
+.yt-hidden{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
+.eq-panel{background:var(--card);border:1px solid #2a0000;border-left:4px solid var(--red);padding:26px;display:flex;flex-direction:column;gap:16px}
+.eq-top{display:flex;justify-content:space-between;align-items:center}
+.eq-top h3{font-size:1rem;color:#fff;letter-spacing:1.5px}
+.eq-state{font-family:'Orbitron',sans-serif;font-size:.72rem;letter-spacing:1.5px;color:var(--muted)}
+.eq-state.on{color:#00ff6a;text-shadow:0 0 10px rgba(0,255,106,.5)}
+#eqCanvas{width:100%;height:130px;background:#080203;border:1px solid #2a0000;border-radius:8px;display:block}
+.eq-ctrls{display:flex;gap:10px;flex-wrap:wrap}
+.eq-ctrls button{padding:9px 20px;background:var(--red);border:none;color:#fff;font-family:'Orbitron',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:1.5px;cursor:pointer;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);transition:.2s}
+.eq-ctrls button:hover{box-shadow:0 0 20px var(--red)}
+.eq-ctrls button.sec{background:transparent;border:1px solid var(--red)}
+@media(max-width:850px){.music-wrap{grid-template-columns:1fr}}
 footer{text-align:center;padding:30px;border-top:1px solid #2a0000;color:var(--muted)}
 @media(max-width:800px){.hero-grid{grid-template-columns:1fr;padding-top:100px}nav ul{display:none}.photo{max-width:280px}}
 /* ===== ORBIT HERO ===== */
@@ -297,6 +312,85 @@ footer{text-align:center;padding:30px;border-top:1px solid #2a0000;color:var(--m
   <p>I specialize in creating custom modifications for <strong>Euro Truck Simulator 2 (ETS2)</strong>, including realistic vehicle lighting systems, custom parts, vehicle modifications, and complete mod packs. I also work with Blender and other creative tools to bring unique ideas to life.</p>
   <p>Through my work, I aim to deliver high-quality creations, realistic details, and the best possible experience for the gaming community.</p>
 </section>
+
+<section id="music" class="music-sec">
+  <h2 class="title">My <span>Playlist</span></h2><div class="bar"></div>
+  <div class="yt-hidden"><div id="ytPlayer"></div></div>
+  <div class="music-wrap">
+    <div class="eq-panel">
+      <div class="eq-top">
+        <h3>🔊 LIVE AUDIO EQUALIZER</h3>
+        <span id="eqState" class="eq-state">● STANDBY</span>
+      </div>
+      <canvas id="eqCanvas" width="800" height="130"></canvas>
+      <div class="eq-ctrls">
+        <button id="eqPlay">▶ PLAY / PAUSE</button>
+        <button id="eqNext" class="sec">⏭ NEXT TRACK</button>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var cv=document.getElementById('eqCanvas'), ctx=cv.getContext('2d'),
+      st=document.getElementById('eqState'), playing=false, ytP=null;
+  var BARS=40, vals=new Float32Array(BARS), peaks=new Float32Array(BARS);
+
+  window.onYouTubeIframeAPIReady = function(){
+    var pv = { listType: 'playlist', list: 'RDROFfEJXEg4k', rel: 0 };
+    if(location.protocol !== 'file:') pv.origin = location.origin;
+    ytP = new YT.Player('ytPlayer', {
+      height: '1', width: '1',
+      videoId: 'ROFfEJXEg4k',
+      playerVars: pv,
+      events: {
+        onStateChange: function(e){
+          playing = (e.data === YT.PlayerState.PLAYING);
+          st.textContent = playing ? '● AUDIO PLAYING' : '● PAUSED';
+          st.className = 'eq-state' + (playing ? ' on' : '');
+        }
+      }
+    });
+  };
+  var tag=document.createElement('script');
+  tag.src='https://www.youtube.com/iframe_api';
+  document.head.appendChild(tag);
+
+  document.getElementById('eqPlay').onclick = function(){
+    if(!ytP || !ytP.getPlayerState) return;
+    if(ytP.getPlayerState() === 1) ytP.pauseVideo(); else ytP.playVideo();
+  };
+  document.getElementById('eqNext').onclick = function(){
+    if(ytP && ytP.nextVideo) ytP.nextVideo();
+  };
+
+  function drawEq(t){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    var w = cv.width / BARS;
+    for(var i=0;i<BARS;i++){
+      var target = playing
+        ? (0.25 + 0.75 * Math.abs(Math.sin(t*0.006 + i*0.42) * Math.cos(t*0.0035 - i*0.25))) * (0.65 + Math.random()*0.35)
+        : 0.04;
+      vals[i] += (target - vals[i]) * (playing ? 0.25 : 0.12);
+      if(vals[i] > peaks[i]) peaks[i] = vals[i]; else peaks[i] = Math.max(0.04, peaks[i] - 0.012);
+      var h = vals[i] * (cv.height - 14);
+      var x = i * w + 3, bw = w - 6, y = cv.height - h;
+      var grad = ctx.createLinearGradient(0, cv.height, 0, y);
+      grad.addColorStop(0, '#5a0000');
+      grad.addColorStop(0.65, '#ff1a1a');
+      grad.addColorStop(1, '#ff8080');
+      ctx.fillStyle = grad;
+      ctx.fillRect(x, y, bw, h);
+      // Peak cap
+      var py = cv.height - peaks[i] * (cv.height - 14) - 3;
+      ctx.fillStyle = playing ? '#ffffff' : '#4a1010';
+      ctx.fillRect(x, py, bw, 2.5);
+    }
+    requestAnimationFrame(drawEq);
+  }
+  requestAnimationFrame(drawEq);
+})();
+</script>
 
 <section id="services" class="dark2">
   <h2 class="title">What <span>I Do</span></h2><div class="bar"></div>
