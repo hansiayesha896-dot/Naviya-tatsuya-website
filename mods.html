@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Mods | Naviya &amp; Tatsuya Creations</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#ff1a1a;--dark:#0a0a0a;--card:#141414;--text:#e8e8e8;--muted:#9a9a9a}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--dark);color:var(--text);font-family:'Rajdhani',sans-serif;font-size:18px;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:'Orbitron',sans-serif;text-transform:uppercase}
+a{color:inherit;text-decoration:none}
+nav{position:fixed;top:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:18px 6%;background:rgba(10,10,10,.9);backdrop-filter:blur(8px);border-bottom:1px solid #2a0000;z-index:20}
+.logo{font-weight:900;font-size:1.2rem;letter-spacing:2px}.logo span{color:var(--red)}
+nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+nav a{font-weight:600;letter-spacing:1px;transition:.2s}
+nav a:hover,nav a.active{color:var(--red)}
+.nav-pill{padding:6px 16px;border:1px solid var(--red);background:rgba(255,26,26,.15);color:#fff!important;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+
+.header{padding:140px 6% 50px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(255,26,26,.22),transparent 65%)}
+.tag{color:var(--red);font-weight:700;letter-spacing:4px;margin-bottom:10px;font-size:.95rem}
+.header h1{font-size:clamp(2rem,5vw,3.8rem);font-weight:900}
+.header h1 span{color:var(--red);text-shadow:0 0 25px rgba(255,26,26,.6)}
+.header p{color:var(--muted);max-width:620px;margin:14px auto 30px;font-size:1.15rem}
+
+.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-bottom:10px}
+.fbtn{padding:10px 24px;background:var(--card);border:1px solid #2a0000;color:var(--text);font-family:'Orbitron',sans-serif;font-size:.8rem;letter-spacing:1.5px;cursor:pointer;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:.25s}
+.fbtn:hover,.fbtn.active{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 0 20px rgba(255,26,26,.5)}
+
+.gallery-wrap{padding:30px 6% 100px}
+.paid-box{max-width:1100px;margin:0 auto 60px;background:linear-gradient(135deg,#1a0404,#0e0e0e);border:1px solid var(--red);border-left:5px solid var(--red);padding:34px 36px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;box-shadow:0 12px 40px rgba(255,26,26,.22)}
+.paid-tag{color:var(--red);font-family:'Orbitron',sans-serif;font-size:.75rem;letter-spacing:3px;margin-bottom:8px}
+.paid-box h2{font-size:clamp(1.3rem,3vw,2rem);margin-bottom:8px;color:#fff}
+.paid-box h2 span{color:var(--red)}
+.paid-box p{color:var(--muted);max-width:560px;font-size:1.05rem}
+.price-pill{display:inline-block;margin-top:14px;padding:6px 18px;background:rgba(255,26,26,.18);border:1px solid var(--red);color:#fff;font-family:'Orbitron',sans-serif;font-size:1.05rem;font-weight:800;letter-spacing:1.5px;box-shadow:0 0 18px rgba(255,26,26,.35)}
+.paid-btns{display:flex;flex-wrap:wrap;gap:12px}
+.pbtn{display:inline-block;padding:12px 26px;background:var(--red);color:#fff;font-family:'Orbitron',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:1.5px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:.25s}
+.pbtn:hover{box-shadow:0 0 25px var(--red);transform:translateY(-2px)}
+.pbtn.out{background:transparent;border:2px solid var(--red)}
+.horn-box{max-width:1100px;margin:0 auto 60px;background:linear-gradient(135deg,#180408,#0d0d10);border:1px solid var(--red);border-top:4px solid var(--red);padding:34px;box-shadow:0 16px 48px rgba(255,26,26,.25)}
+.horn-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:30px;align-items:center}
+.horn-img{width:100%;border:2px solid #3a0000;cursor:pointer;transition:.3s;display:block}
+.horn-img:hover{border-color:var(--red);box-shadow:0 0 25px rgba(255,26,26,.45);transform:scale(1.01)}
+.horn-list{list-style:none;margin:16px 0 22px;display:grid;gap:8px;color:#d0d0d0;font-size:.98rem}
+.horn-list li::before{content:"▸ ";color:var(--red);font-weight:700}
+@media(max-width:850px){.horn-grid{grid-template-columns:1fr}}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px}
+.mod-card{background:var(--card);border:1px solid #2a0000;border-top:3px solid var(--red);overflow:hidden;cursor:pointer;transition:.3s;position:relative}
+.mod-card:hover{transform:translateY(-6px);box-shadow:0 12px 35px rgba(255,26,26,.3);border-color:var(--red)}
+.mod-img{aspect-ratio:16/10;width:100%;background:#180606 center/cover no-repeat;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.mod-img img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.mod-card:hover .mod-img img{transform:scale(1.06)}
+.mod-placeholder{color:#555;font-family:'Orbitron',sans-serif;font-size:.85rem;text-align:center;padding:20px}
+.mod-badge{position:absolute;top:12px;left:12px;background:rgba(10,10,10,.85);border:1px solid var(--red);color:var(--red);padding:3px 10px;font-family:'Orbitron',sans-serif;font-size:.65rem;letter-spacing:1.5px}
+.mod-info{padding:20px}
+.mod-info h3{font-size:1rem;margin-bottom:6px;color:#fff}
+.mod-info p{color:var(--muted);font-size:.95rem}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:100;padding:30px}
+.lb.open{display:flex}
+.lb img{max-width:92vw;max-height:78vh;border:2px solid var(--red);box-shadow:0 0 40px rgba(255,26,26,.4)}
+.lb-cap{margin-top:16px;text-align:center}
+.lb-cap h3{color:#fff;font-size:1.1rem}
+.lb-cap p{color:var(--muted)}
+.lb-close{position:fixed;top:24px;right:32px;font-size:2.2rem;color:#fff;cursor:pointer;font-family:'Orbitron';transition:.2s}
+.lb-close:hover{color:var(--red)}
+
+footer{text-align:center;padding:30px;border-top:1px solid #2a0000;color:var(--muted)}
+@media(max-width:700px){nav ul{gap:14px;font-size:.9rem}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo">NAVIYA &amp; TATSUYA <span>CREATIONS</span></a>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="mods.html" class="nav-pill active">My Mods</a></li>
+    <li><a href="videos.html">Videos</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="header">
+  <div class="tag">// NAVIYA MODS GALLERY</div>
+  <h1>My <span>Mods</span></h1>
+  <p>Custom ETS2 vehicles, realistic lighting systems, parts, and 3D Blender creations.</p>
+  <div class="filters">
+    <button class="fbtn active" data-tab="free">Free Mods</button>
+    <button class="fbtn" data-tab="paid">Paid Services &amp; Mods</button>
+  </div>
+</header>
+
+<main class="gallery-wrap">
+  <div id="freeTab">
+    <div class="gallery" id="gallery"></div>
+  </div>
+
+  <div id="paidTab" style="display:none">
+    <section class="paid-box">
+      <div>
+        <div class="paid-tag">// PAID SERVICES &amp; CUSTOM ORDERS</div>
+        <h2>Custom <span>3D Models</span></h2>
+        <p>Need a custom 3D model, ETS2 vehicle part, or realistic lighting setup? Get high-detail, custom-made 3D creations built to your exact specs.</p>
+        <div class="price-pill">RS. 1,000 &ndash; 3,000</div>
+      </div>
+      <div class="paid-btns">
+        <a href="https://wa.me/60164337809?text=Hi%20Naviya!%20I%20want%20to%20order%20a%20Custom%203D%20Model." target="_blank" class="pbtn">💬 Order on WhatsApp</a>
+        <a href="mailto:naveenlocha076@gmail.com?subject=Custom%203D%20Model%20Order" class="pbtn out">✉️ Email Order</a>
+      </div>
+    </section>
+
+    <section class="horn-box">
+      <div class="horn-grid">
+        <div>
+          <div class="paid-tag">// PAID MOD &amp; STUDIO APP &middot; MASSIVE UPDATE</div>
+          <h2 style="font-size:clamp(1.4rem,3vw,2.1rem);color:#fff;margin-bottom:8px">NAVIYA CUSTOM HORN <span style="color:var(--red)">v1.6</span></h2>
+          <p style="color:var(--muted);font-size:1.05rem">All-in-one ETS 2 (1.62+ DX11) &amp; ATS Sri Lankan Musical Horn, Audio FX &amp; Plugin Studio with a brand-new Dark Glassmorphic Dashboard UI.</p>
+          <ul class="horn-list">
+            <li><strong>Dark Glassmorphic Dashboard UI</strong> &mdash; Control all modules from one sidebar</li>
+            <li><strong>Truck &amp; Bus Dirt + Windscreen Dust</strong> &mdash; 1-Click Installer (Stock + 12m Viking / Dewmi Bus, wiper clean &amp; fuel station wash)</li>
+            <li><strong>Ultra Realistic Physics v1.3.0</strong> &mdash; Air-ride cabin bounce, anti-roll &amp; realistic braking (Truck &amp; Bus)</li>
+            <li><strong>Custom MP3 / WAV / OGG Horns</strong> &mdash; Musical &amp; Air Horns, Engine Start, Reverse Chime, Air Brake &amp; Gear Shift Telemetry</li>
+            <li><strong>Dynamic Exhaust Smoke + Sound FX</strong> &mdash; Tunnel Echo, Pitch Shift &amp; RAM Optimizer</li>
+            <li><strong>Existing v1.5 License Keys work directly</strong> &mdash; Saved horns &amp; settings preserved!</li>
+          </ul>
+          <div class="paid-btns">
+            <a href="https://wa.me/60164337809?text=Hi%20Naviya!%20I%20want%20to%20buy%20a%20License%20Key%20for%20Naviya%20Custom%20Horn%20v1.6." target="_blank" class="pbtn">🔑 Get License Key (WhatsApp)</a>
+            <a href="mailto:naveenlocha076@gmail.com?subject=Naviya%20Custom%20Horn%20v1.6%20License%20Key" class="pbtn out">✉️ Contact Admin</a>
+          </div>
+        </div>
+        <div>
+          <img src="mods/naviya_custom_horn.jpg" alt="Naviya Custom Horn Studio UI" class="horn-img" onclick="lbImg.src=this.src;lbTitle.textContent='NAVIYA CUSTOM HORN v1.6';lbDesc.textContent='Dark Glassmorphic Dashboard UI · ETS2 & ATS Studio';lb.classList.add('open')">
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="lb" id="lb">
+  <span class="lb-close" id="lbClose">&times;</span>
+  <img id="lbImg" src="" alt="">
+  <div class="lb-cap"><h3 id="lbTitle"></h3><p id="lbDesc"></p></div>
+</div>
+
+<footer>© 2027 <span style="color:var(--red)">Naviya &amp; Tatsuya Creations</span>. All rights reserved.</footer>
+
+<script>
+// Add your mod images to the "mods" folder and list them here (or use add-mod.bat):
+// MODS_START
+const MODS = [
+  { title: "Breaklight mod free", desc: "Its free for all for u guyz .. its full shining matel with lights break ligh mod", cat: "ets2", img: "mods/mod_20270101_162511.png", link: "https://www.mediafire.com/file/4tc7c8xkxxgwz8s/Naviya+Breaklight+mod.zip/file" },
+  { title: "Headlight Cup Naviya mods", desc: "It is free for u all guyz ... (lanka ashokleyland 12m bus) headlight cup with custom light", cat: "ets2", img: "mods/mod_20270101_161734.jpg", link: "https://www.mediafire.com/file/fkgg34td5vv75yl/free+headlight+cap.zip/file" }
+];
+// MODS_END
+
+const gallery = document.getElementById('gallery');
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'),
+      lbTitle = document.getElementById('lbTitle'), lbDesc = document.getElementById('lbDesc');
+
+function render(cat) {
+  gallery.innerHTML = '';
+  MODS.filter(m => cat === 'all' || m.cat === cat).forEach(m => {
+    const card = document.createElement('div');
+    card.className = 'mod-card';
+    const dlBtn = m.link ? `<a href="${m.link}" target="_blank" onclick="event.stopPropagation()" style="display:inline-block;margin-top:12px;padding:7px 16px;background:var(--red);color:#fff;font-family:'Orbitron',sans-serif;font-size:.72rem;letter-spacing:1.5px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)">⬇ DOWNLOAD MOD</a>` : '';
+    card.innerHTML = `
+      <div class="mod-img">
+        <span class="mod-badge">${m.cat.toUpperCase()}</span>
+        ${m.img ? `<img src="${m.img}" alt="${m.title}">` : `<div class="mod-placeholder">USE add-mod.bat<br><small style="color:#ff1a1a">mods/</small></div>`}
+      </div>
+      <div class="mod-info"><h3>${m.title}</h3><p>${m.desc}</p>${dlBtn}</div>`;
+    if (m.img) {
+      card.onclick = () => {
+        lbImg.src = m.img; lbTitle.textContent = m.title; lbDesc.textContent = m.desc;
+        lb.classList.add('open');
+      };
+    }
+    gallery.appendChild(card);
+  });
+}
+
+document.querySelectorAll('.fbtn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const isPaid = btn.dataset.tab === 'paid';
+    document.getElementById('freeTab').style.display = isPaid ? 'none' : 'block';
+    document.getElementById('paidTab').style.display = isPaid ? 'block' : 'none';
+  };
+});
+
+document.getElementById('lbClose').onclick = () => lb.classList.remove('open');
+lb.onclick = e => { if (e.target === lb) lb.classList.remove('open'); };
+
+render('all');
+</script>
+</body>
+</html>
